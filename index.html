@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Multiverse Battle Cinematic</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background: radial-gradient(circle at top, #0d0d0d, #111111);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:100vh;
+  padding:20px;
+  overflow-x:hidden;
+}
+.container{text-align:center;}
+input{
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  margin:10px;
+}
+button{
+  padding:10px 25px;
+  border:none;
+  border-radius:10px;
+  background:#ff4757;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  margin:5px;
+}
+button:hover{transform:scale(1.1);}
+.card{
+  margin-top:20px;
+  padding:20px;
+  background:rgba(255,255,255,0.1);
+  border-radius:15px;
+  animation:zoom 0.6s ease;
+}
+img{
+  width:200px;
+  max-width:90%;
+  border-radius:12px;
+}
+.slogan{
+  font-style:italic;
+  color:yellow;
+  margin-top:10px;
+}
+.battle-screen{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:30px;
+  position:relative;
+}
+.battle-card{text-align:center; position:relative;}
+.reason{
+  margin-top:10px;
+  font-size:18px;
+  color:#ffb142;
+  font-style:italic;
+}
+.winner{
+  font-size:32px;
+  color:#00ffea;
+  text-shadow: 0 0 10px #00ffea, 0 0 20px #00ffea;
+  animation:glow 1s infinite alternate;
+}
+@keyframes zoom{
+  from{transform:scale(0.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #00ffea,0 0 20px #00ffea;}
+  to{text-shadow:0 0 20px #00ffea,0 0 40px #00ffea;}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="startScreen">
+<h1>Enter Your Name</h1>
+<input id="username" placeholder="Your Name">
+<br>
+<button onclick="start()">SELECT</button>
+<button onclick="resetCharacter()">RESET CHARACTER</button>
+</div>
+
+<script>
+// Characters with images, slogans, weight & reasons
+const characters = [
+{name:"Goku",power:800000,speed:850000,iq:700000,ability:900000,img:"https://i.ibb.co/PLzFjTh/ba57151b183262f9273aaa211cdbea90.jpg", slogan:"Never give up! Your strength is limitless!", weight:5, reasons:["Goku was protecting Gohan, so he lost.","Goku paused to save an innocent bystander."]},
+{name:"Gojo",power:860000,speed:870000,iq:900000,ability:950000,img:"https://i.ibb.co/JWy4TzMF/c8b7413ccd33544ab59691a09a7b4107.jpg", slogan:"Infinite possibilities await! Step forward!", weight:20, reasons:["Gojo held back to protect allies.","Gojo misjudged the timing."]},
+{name:"Vegeta",power:790000,speed:820000,iq:750000,ability:850000,img:"https://i.ibb.co/PzZJd8f9/f2f49b2454ac8c53a2b71abe2f52d1b1.jpg", slogan:"Pride fuels power. Show them your might!", weight:15, reasons:["Vegeta got distracted thinking about his pride.","Vegeta wanted to test his opponent."]},
+{name:"Saitama",power:1000000,speed:1000000,iq:700000,ability:1000000,img:"https://i.ibb.co/Rp7Nx29d/35fb669fd3d93d70cea64b8a8f15e6e7.jpg", slogan:"One punch, endless possibilities!", weight:5, reasons:["Saitama held back on purpose."]},
+{name:"Mikasa",power:620000,speed:850000,iq:680000,ability:750000,img:"https://i.ibb.co/Csvqkwfh/39152a369a81e69f4683520181f9a9f9.jpg", slogan:"Fight with your heart!", weight:10, reasons:["Mikasa was protecting Eren.","Mikasa got momentarily distracted."]},
+{name:"Eren",power:840000,speed:650000,iq:750000,ability:900000,img:"https://i.ibb.co/8LnjffLp/cd73da420a6a8fc6284daca9e4457eaf.jpg", slogan:"Change your fate!", weight:10, reasons:["Eren risked himself to protect others."]},
+{name:"Levi",power:600000,speed:880000,iq:700000,ability:760000,img:"https://i.ibb.co/8gsKWmmK/59c5742bc5a3f98331a78b24670378c6.jpg", slogan:"Precision beats power!", weight:10, reasons:["Levi focused on saving squad members."]},
+{name:"Shinks",power:910000,speed:800000,iq:850000,ability:930000,img:"https://i.ibb.co/LXBqfxJj/fc4bdad566309b00d6f60784217afbd2.jpg", slogan:"Never retreat!", weight:10, reasons:["Shinks chose strategy over attack."]},
+{name:"Garou",power:950000,speed:920000,iq:800000,ability:970000,img:"https://i.ibb.co/Zpw5jbrK/3b873205f26ce3481f98c00cddbdaf09.jpg", slogan:"Fight for justice!", weight:10, reasons:["Garou tested his opponent's limits."]},
+{name:"Sukuna",power:890000,speed:850000,iq:880000,ability:940000,img:"https://i.ibb.co/wFgRXcLq/df6416b6af5058e36c5d11f457e3282a.jpg", slogan:"Embrace your cursed strength!", weight:10, reasons:["Sukuna played with his opponent."]},
+// Add more characters here...
+];
+
+// Weighted random
+function getRandomCharacter(){
+  const weightedArray = [];
+  characters.forEach(c=>{for(let i=0;i<c.weight;i++){weightedArray.push(c);}});
+  return weightedArray[Math.floor(Math.random()*weightedArray.length)];
+}
+
+let currentUser="";
+let selectedCharacter=null;
+
+function start(){
+  const user=document.getElementById("username").value;
+  if(!user){alert("Enter name"); return;}
+  currentUser=user;
+
+  // Hardik fixed Gojo unless reset
+  if(currentUser.toLowerCase()==="hardik"){
+    if(localStorage.getItem("hardik_reset")!=="true"){
+      selectedCharacter = characters.find(c=>c.name==="Gojo");
+    } else {
+      selectedCharacter = getRandomCharacter();
+    }
+    localStorage.setItem(currentUser,JSON.stringify(selectedCharacter));
+  } else {
+    if(localStorage.getItem(currentUser)){
+      selectedCharacter=JSON.parse(localStorage.getItem(currentUser));
+    } else {
+      selectedCharacter=getRandomCharacter();
+      localStorage.setItem(currentUser,JSON.stringify(selectedCharacter));
+    }
+  }
+  generate();
+}
+
+// Reset Hardik's character
+function resetCharacter(){
+  localStorage.setItem("hardik_reset","true");
+  alert("Your character has been reset. Next time you select, you'll get a random character.");
+}
+
+function generate(){
+  document.body.innerHTML=`
+<div class="container">
+<h2>${currentUser} awakened ${selectedCharacter.name}!</h2>
+<div class="card">
+<img src="${selectedCharacter.img}">
+<p>Power: ${selectedCharacter.power}</p>
+<p>Speed: ${selectedCharacter.speed}</p>
+<p>IQ: ${selectedCharacter.iq}</p>
+<p>Ability: ${selectedCharacter.ability}</p>
+<p class="slogan">"${selectedCharacter.slogan}"</p>
+</div>
+
+<h3>⚔️ Battle Mode ⚔️</h3>
+<input id="friendName" placeholder="Friend name">
+<button onclick="battle()">FIGHT</button>
+<div id="battleResult"></div>
+</div>
+  `;
+}
+
+function battle(){
+  const friend=document.getElementById("friendName").value;
+  if(!friend){alert("Enter friend name"); return;}
+
+  let friendChar;
+  if(!localStorage.getItem(friend)){
+    friendChar = getRandomCharacter();
+    localStorage.setItem(friend, JSON.stringify(friendChar));
+  } else {
+    friendChar = JSON.parse(localStorage.getItem(friend));
+  }
+
+  const luck = Math.random()*50000;
+  const friendLuck = Math.random()*50000;
+
+  const myScore = selectedCharacter.power*0.5 + selectedCharacter.speed*0.2 + selectedCharacter.iq*0.15 + selectedCharacter.ability*0.15 + luck;
+  const friendScore = friendChar.power*0.5 + friendChar.speed*0.2 + friendChar.iq*0.15 + friendChar.ability*0.15 + friendLuck;
+
+  let winner;
+  let reason = "";
+
+  if(myScore>friendScore){ 
+    winner=currentUser;
+    reason = selectedCharacter.reasons[Math.floor(Math.random()*selectedCharacter.reasons.length)];
+  }
+  else if(myScore<friendScore){ 
+    winner=friend; 
+    reason = friendChar.reasons[Math.floor(Math.random()*friendChar.reasons.length)];
+  }
+  else{ 
+    winner="Draw!";
+    reason="Both fought valiantly!";
+  }
+
+  document.body.innerHTML=`
+<div class="container">
+<h2>⚔️ Battle Result ⚔️</h2>
+<div class="battle-screen">
+  <div class="battle-card">
+    <h3>${currentUser}</h3>
+    <img src="${selectedCharacter.img}">
+    <p class="slogan">"${selectedCharacter.slogan}"</p>
+  </div>
+  <div class="battle-card">
+    <h3>${friend}</h3>
+    <img src="${friendChar.img}">
+    <p class="slogan">"${friendChar.slogan}"</p>
+  </div>
+</div>
+<h2 class="winner">🏆 Winner: ${winner}</h2>
+<p class="reason">Reason: ${reason}</p>
+</div>
+`;
+}
+</script>
+</body>
+</html>
